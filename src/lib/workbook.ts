@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf';
 import type { Track } from '../types';
 import { practices } from '../content/practice';
 import { departmentVariants } from '../content/work';
-import { SITE_NAME, TAGLINE } from '../identity';
+import { ARCHIVE_SITE_NAME as SITE_NAME, TAGLINE } from '../identity';
 
 type RGB = [number, number, number];
 const NAVY: RGB = [15, 25, 65];

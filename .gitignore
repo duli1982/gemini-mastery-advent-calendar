@@ -14,4 +14,5 @@ tmp/
 .claude/
 output/screenshots/
 output/qa/
+output/pdf/smarter-work-2027-*.pdf
 .DS_Store

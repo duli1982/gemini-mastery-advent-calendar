@@ -4,10 +4,31 @@ import type { Activity, ActivityProgress } from '../types';
 import { practices } from '../content';
 import { downloadPractice, exercisePrompt } from '../lib/download';
 import { unlockTime } from '../lib/core';
+import {defaultOptions,readTemplates,writeTemplates} from '../lib/templates'
 import WorkPanel from './WorkPanel';
 
 interface Props { activity: Activity; progress: ActivityProgress; unlocked: boolean; workOnly?: boolean; onClose: () => void; onMove: (day: number) => void; onRelated: () => void; onToggle: (field: 'tried' | 'saved' | 'used') => void; notify: (text: string) => void }
 export default function Lesson({ activity: a, progress, unlocked, workOnly = false, onClose, onMove, onRelated, onToggle, notify }: Props) {
+  const start = workOnly ? new URLSearchParams(location.search).get('start') : null;
+  const bookmarkId='template-start-'+start;
+  const [bookmarked,setBookmarked]=useState(()=>{
+    try{return !!start && readTemplates(localStorage).some(t=>t.id===bookmarkId)}catch{return false}
+  });
+  const toggleBookmark=()=>{
+    try {
+      const current=readTemplates(localStorage);
+      const next=current.filter(t=>t.id!==bookmarkId);
+      if(!bookmarked && start)next.push({
+        id:bookmarkId,activityId:a.id,start,name:a.title,prompt:a.work.prompt,
+        options:defaultOptions,updatedAt:new Date().toISOString()
+      });
+      writeTemplates(localStorage,next);
+      setBookmarked(!bookmarked);
+      window.dispatchEvent(new Event('workspace-updated'));
+      notify(bookmarked?'Template removed from My Workspace.':'Template saved in My Workspace.');
+    }catch(error){notify(error instanceof Error?error.message:'Unable to save this template.')}
+  };
+  const saved=start?bookmarked:progress.saved;
   const ref = useRef<HTMLDialogElement>(null);
   const copyFallback = useRef<HTMLTextAreaElement>(null);
   const [manualCopy, setManualCopy] = useState(false);
@@ -40,7 +61,7 @@ export default function Lesson({ activity: a, progress, unlocked, workOnly = fal
     <div className="lesson-shell">
       <header className="lesson-top"><span className="eyebrow">{workOnly ? 'EVERYDAY TOOLKIT' : a.track === 'guided' ? 'GUIDED LEARNING' : 'BUSINESS ACTIVITIES'} {!workOnly && <span className="muted">/ DAY {String(a.day).padStart(2, '0')}</span>}</span><div className="lesson-top-actions"><button className="text-button" onClick={()=>copy(window.location.href)}>Copy activity link</button><button autoFocus className="icon-button" aria-label="Close activity" onClick={onClose}><X size={22} /></button></div></header>
       <div className="lesson-scroll" ref={scrollRef}>
-        <div className="lesson-heading">{!workOnly && <span className="lesson-number" aria-hidden="true">{String(a.day).padStart(2, '0')}</span>}<p className="eyebrow">{workOnly ? 'A USEFUL TEMPLATE, ANY DAY' : a.phase}</p><h2 id="lesson-title">{a.title}</h2><p>{a.summary}</p><div className="lesson-meta"><span><Clock3 size={15} /> {workOnly ? a.work.quickMinutes : a.minutes} min{workOnly && a.work.quickMinutes>=15 ? ' setup' : ''}</span>{a.tools.map(tool => <span className="tool-chip" key={tool}>{tool}</span>)}</div><p className="audience">For {a.departments.join(' · ')}</p></div>
+        <div className="lesson-heading">{!workOnly && <span className="lesson-number" aria-hidden="true">{String(a.day).padStart(2, '0')}</span>}<p className="eyebrow">{workOnly ? 'WORK TEMPLATE' : a.phase}</p><h2 id="lesson-title">{a.title}</h2><p>{a.summary}</p><div className="lesson-meta"><span><Clock3 size={15} /> {workOnly ? a.work.quickMinutes : a.minutes} min{workOnly && a.work.quickMinutes>=15 ? ' setup' : ''}</span>{(workOnly?[a.work.app.split(' · ')[0]]:a.tools).map(tool => <span className="tool-chip" key={tool}>{tool}</span>)}</div><p className="audience">For {a.departments.join(' · ')}</p></div>
         {!unlocked && !workOnly ? <div className="locked-lesson"><LockKeyhole size={30} /><h3>A little anticipation.</h3><p>This activity opens on {unlockTime(a.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} at midnight in your local time.</p><p>Explore the titles and tools while you wait, or use one of the separate Everyday Toolkit templates.</p></div> : <>
           {!workOnly && <>
           <div className="lesson-tabs" role="tablist" aria-label="Activity sections">
@@ -67,7 +88,7 @@ export default function Lesson({ activity: a, progress, unlocked, workOnly = fal
         </>}
       </div>
       {feedback && <div className="lesson-feedback" role="status">{feedback}</div>}
-      <footer className="lesson-footer">{!workOnly && <div className="lesson-navigation"><button className="icon-button" aria-label="Previous day" disabled={a.day === 1} onClick={() => onMove(a.day - 1)}><ArrowLeft size={18} /></button><span>{a.day} / 24</span><button className="icon-button" aria-label="Next day" disabled={a.day === 24} onClick={() => onMove(a.day + 1)}><ArrowRight size={18} /></button></div>}{(unlocked || workOnly) && <div className="lesson-actions"><button className={`button secondary ${progress.saved ? 'is-saved' : ''}`} aria-pressed={progress.saved} onClick={() => onToggle('saved')}><Bookmark size={16} fill={progress.saved ? 'currentColor' : 'none'} /><span>{progress.saved ? 'Saved' : 'Save'}</span></button><button className={`button secondary ${progress.used ? 'is-saved' : ''}`} aria-pressed={progress.used} onClick={()=>onToggle('used')}><BriefcaseBusiness size={16}/>{progress.used ? 'Used in my work' : 'Mark as used at work'}</button>{!workOnly && <button className={`button ${progress.tried ? 'completed' : 'primary'}`} aria-pressed={progress.tried} onClick={() => onToggle('tried')}><Check size={17} />{progress.tried ? 'Tried it' : 'Mark as tried'}</button>}</div>}</footer>
+      <footer className="lesson-footer">{!workOnly && <div className="lesson-navigation"><button className="icon-button" aria-label="Previous day" disabled={a.day === 1} onClick={() => onMove(a.day - 1)}><ArrowLeft size={18} /></button><span>{a.day} / 24</span><button className="icon-button" aria-label="Next day" disabled={a.day === 24} onClick={() => onMove(a.day + 1)}><ArrowRight size={18} /></button></div>}{(unlocked || workOnly) && <div className="lesson-actions"><button className={`button secondary ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={()=>start?toggleBookmark():onToggle('saved')}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'} /><span>{saved ? 'Saved' : 'Save'}</span></button><button className={`button secondary ${progress.used ? 'is-saved' : ''}`} aria-pressed={progress.used} onClick={()=>onToggle('used')}><BriefcaseBusiness size={16}/>{progress.used ? 'Used in my work' : 'Mark as used at work'}</button>{!workOnly && <button className={`button ${progress.tried ? 'completed' : 'primary'}`} aria-pressed={progress.tried} onClick={() => onToggle('tried')}><Check size={17} />{progress.tried ? 'Tried it' : 'Mark as tried'}</button>}</div>}</footer>
     </div>
   </dialog>;
 }

@@ -71,7 +71,7 @@ test('used-at-work, saved, resume and backup import/export survive across both t
   await page.keyboard.press('Escape');
   await page.goto('/?track=guided&day=3'); await page.getByRole('button',{name:'Save',exact:true}).click(); await page.keyboard.press('Escape');
   await page.reload(); await page.getByRole('button',{name:'Continue where I stopped'}).click(); await expect(page).toHaveURL(/track=guided&day=3/); await page.keyboard.press('Escape');
-  await page.getByRole('button',{name:'My saved toolkit',exact:true}).click();
+  await page.getByRole('button',{name:'My Workspace',exact:true}).click();
   await expect(page.locator('.catalogue-card')).toHaveCount(2);
   await expect(page.getByText('Used in my work',{exact:true})).toBeVisible();
   const pending=page.waitForEvent('download'); await page.getByRole('button',{name:'Export toolkit backup'}).click(); const file=await pending; const backup=readFileSync((await file.path())!);
