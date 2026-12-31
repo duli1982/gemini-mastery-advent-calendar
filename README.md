@@ -1,3 +1,13 @@
+# Smarter Work — local 2027 development
+
+Phase 4 adds the 24 new 2027 Advent discoveries, seasonal appearance, independent progress, date-based access and two new 50-page companion books. See [PHASE4.md](PHASE4.md) and [Phase 4 verification](output/PHASE4-VERIFICATION.md). The all-open local review is [port 3011](http://127.0.0.1:3011/?view=advent&edition=2027); the date-based preview remains [port 3010](http://127.0.0.1:3010/?view=advent&edition=2027). Nothing has been deployed.
+
+Phase 3 adds the monthly Learning Academy, ten documentation-checked Studio recipes, local contribution drafts and an employee pilot pack. See [PHASE3.md](PHASE3.md) and [Phase 3 verification](output/PHASE3-VERIFICATION.md). Contributions stay in the browser.
+
+Phase 2 adds ten complete workflows, fourteen department collections, Before You Send review prompts and workspace organisation. See [PHASE2.md](PHASE2.md) for the current scope and [verification results](output/PHASE2-VERIFICATION.md).
+
+The year-round platform is developed on `codex/smarter-work-2027`. See [PHASE1.md](PHASE1.md) for the implemented scope, local preview, compatibility and verification. The historical 2026 documentation follows.
+
 # 24 Days of Smarter Work
 
 From the People, to the People. Practical ways to use AI in everyday work, collected in one place.
@@ -69,11 +79,13 @@ npm run workbooks
 
 `npm run workbooks` generates both full PDFs under `output/pdf` using the same content and rendering function as the browser download. Built-in PDF fonts and normalized punctuation avoid runtime font downloads. Both books include all practice materials and writing space.
 
+For the new edition, `npm run workbooks:2027` generates the 2027 Practice Workbook and Workplace Guide without rewriting either archived 2026 PDF. Both new books cover the same single set of 24 discoveries. The practice book separates fictional inputs from worked explanations; the workplace book contains work prompts and templates. Browser downloads use the same generator. See PHASE4.md for dates, backup compatibility and PDF QA.
+
 Core tests cover content completeness, CSV structure, date boundaries in four timezones, route validation, progress isolation/storage failures, and locked-content search. Browser tests exercise both tracks, saved/tried behavior, downloads, clipboard fallback, keyboard focus, production date gating and mobile layouts. Automated accessibility checks cover WCAG A/AA issues; keyboard and visual review supplement them.
 
-See `output/VERIFICATION.md` for the latest verification record. `PILOT.md` describes the remaining company-account pilot; software tests do not establish Google tenant availability or measured employee benefits.
+See `output/VERIFICATION.md` for the 2026 verification record. `PILOT.md` describes the remaining company-account pilot; software tests do not establish Google tenant availability or measured employee benefits.
 
-For PDF QA, render every page with Poppler into `tmp/pdfs/guided` and `tmp/pdfs/business` (prefix `page`), then run `scripts/inspect-workbooks.py` with Python, Pillow and pypdf. An optional first argument selects a different render directory. Contact sheets and inspection metadata are written to `output/qa`. Browser tests generate app screenshots in `output/screenshots`. These generated QA files are ignored by Git; the complete workbooks in `output/pdf` are included.
+For PDF QA, render every page with Poppler into `tmp/pdfs/guided` and `tmp/pdfs/business` (prefix `page`), then run `scripts/inspect-workbooks.py` with Python, Pillow and pypdf. An optional first argument selects a different render directory. Contact sheets and inspection metadata are written to `output/qa`. Browser tests generate app screenshots in `output/screenshots`. These generated QA files are ignored by Git; only the 2026 workbooks are tracked in `output/pdf`.
 
 ## Baseline changes
 
