@@ -57,6 +57,8 @@ This uses two Workers, each with one deployment branch. It does not make the rev
 
 References: [Workers Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/), [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [static assets](https://developers.cloudflare.com/workers/static-assets/).
 
+To verify automatic publishing, match the GitHub commit to the review Worker's build in Deployments. Check that the new version is Ready and receives 100% of review traffic. A dashboard retry alone does not test the Git push trigger.
+
 ## Serving behaviour and access
 
 The asset configurations use `single-page-application` fallback, preserving direct lesson and toolkit links on refresh. `public/_headers` carries the existing no-sniff, frame and referrer headers. The review build additionally sends `X-Robots-Tag: noindex, nofollow, noarchive`; all-open review HTML also has indexing metadata and a robots file. Indexing instructions do not restrict access.
