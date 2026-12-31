@@ -40,10 +40,29 @@ test('unsaved draft survives internal navigation without being submitted',async(
  await page.goto('/?view=community');
  await page.getByLabel('Workflow title',{exact:true}).fill('Practice handoff');
  await page.getByRole('button',{name:'Home',exact:true}).click();
- await page.getByRole('button',{name:'Community contributions',exact:true}).click();
+ await page.goBack();
  await expect(page.getByLabel('Workflow title',{exact:true})).toHaveValue('Practice handoff');
  await expect(page.getByText(/Unsaved edits restored/)).toBeVisible();
  await page.getByRole('button',{name:'Save local draft'}).click();
  await expect(page.getByText(/Draft saved locally/)).toBeVisible();
  await expect(page.getByText(/Unsaved edits/)).toHaveCount(0);
 });
+
+test('community entry points stay hidden while existing local drafts remain accessible',async({page})=>{
+  for(const path of ['/','/?view=workflows','/?view=learn','/?view=saved']){
+    await page.goto(path)
+    await expect(page.locator('main h1:visible')).toBeVisible()
+    await expect(page.getByRole('button',{name:'Community contributions'})).toHaveCount(0)
+    await expect(page.getByRole('button',{name:'Prepare a contribution'})).toHaveCount(0)
+    await expect(page.getByText('Local contribution drafts')).toHaveCount(0)
+  }
+  await page.evaluate(()=>localStorage.setItem('smarter-work:learning:v1',JSON.stringify({
+    savedRecipes:[],drafts:[{id:'contribution-example',title:'Meeting recap',task:'Summarise notes',
+      department:'',tools:'',inputs:'',steps:'List the agreed actions.',checks:'',fallback:'',
+      sources:'',testNotes:'',updatedAt:'2026-12-30T12:00:00Z'}]
+  })))
+  await page.reload()
+  await page.getByRole('button',{name:'Recipes and drafts',exact:true}).click()
+  await page.getByRole('button',{name:'Meeting recap',exact:true}).click()
+  await expect(page.getByLabel('Steps and prompts',{exact:true})).toHaveValue('List the agreed actions.')
+})

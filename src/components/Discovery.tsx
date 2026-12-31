@@ -5,6 +5,7 @@ import {automationRecipes} from '../content/automation';
 import {adventAvailable} from '../lib/advent';
 import {newFilters,TaskShortcuts,ExtraFilters} from './DiscoveryFilters';
 import {readCampaign} from '../lib/advent';
+import {useLearning} from '../lib/useLearning'
 import {readLearning} from '../lib/learning';
 import {restoreBackup} from '../lib/restore';
 import {lazy} from 'react';
@@ -23,6 +24,7 @@ import { filterActivities, isUnlocked, type Route } from '../lib/core';
 import { saveBlob } from '../lib/download';
 
 export default function Discovery({ mode, initialQuery, now, review, progress, navigate, onImport, notify }: { initialQuery?:string; mode:'discover'|'saved'|'toolkit'; now:Date; review:boolean; progress:Progress; navigate:(route:Route)=>void; onImport:(progress:Progress)=>void; notify:(text:string)=>void }) {
+  const {learning}=useLearning()
   const [filters,setFilters] = useListState<Filters>('filters',{...newFilters(),search:initialQuery||''});
   const [trackId,setTrackId] = useListState('trackId','');
   const input = useRef<HTMLInputElement>(null);
@@ -55,7 +57,7 @@ export default function Discovery({ mode, initialQuery, now, review, progress, n
       <h2>Recently opened</h2>
       <div>{recent.map(item=><button key={JSON.stringify(item)} aria-label={'Reopen '+taskName(item)} onClick={()=>navigate(item)}>{taskName(item)}<ArrowRight size={16}/></button>)}</div>
       <button className="text-button" onClick={()=>{try{clearRecent();setRecent([])}catch{notify('Unable to clear recent items.')}}}>Clear recent items</button>
-    </section>}<nav className="workspace-jumps"  aria-label="Go to workspace section">{[['Prompts','personal-prompt-templates'],['Collections','collections'],['Recipes and drafts','learning-saves'],['2026 activities','archive-saves'],['Backup','backup']].map(([label,id])=><button key={id} onClick={()=>{const target=document.getElementById(id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});}}>{label}</button>)}</nav><WorkspaceBoard progress={progress} navigate={navigate}/><PersonalTemplates navigate={navigate} notify={notify}/></>}<div className="discovery-nav"><button className={`button ${mode==='discover'?'primary':'secondary'}`} onClick={()=>navigate({track:null,day:null,view:'discover'})}>All activities</button><button className={`button ${mode==='toolkit'?'primary':'secondary'}`} onClick={()=>navigate({track:null,day:null,view:'toolkit'})}>Everyday Toolkit</button>{mode!=='saved'&&<button className="button secondary" onClick={()=>navigate({track:null,day:null,view:'saved'})}><Bookmark size={15}/>Saved items</button>}</div>
+    </section>}<nav className="workspace-jumps"  aria-label="Go to workspace section">{[['Prompts','personal-prompt-templates'],['Collections','collections'],[learning.drafts.length?'Recipes and drafts':'Recipes','learning-saves'],['2026 activities','archive-saves'],['Backup','backup']].map(([label,id])=><button key={id} onClick={()=>{const target=document.getElementById(id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});}}>{label}</button>)}</nav><WorkspaceBoard progress={progress} navigate={navigate}/><PersonalTemplates navigate={navigate} notify={notify}/></>}<div className="discovery-nav"><button className={`button ${mode==='discover'?'primary':'secondary'}`} onClick={()=>navigate({track:null,day:null,view:'discover'})}>All activities</button><button className={`button ${mode==='toolkit'?'primary':'secondary'}`} onClick={()=>navigate({track:null,day:null,view:'toolkit'})}>Everyday Toolkit</button>{mode!=='saved'&&<button className="button secondary" onClick={()=>navigate({track:null,day:null,view:'saved'})}><Bookmark size={15}/>Saved items</button>}</div>
     {mode==='toolkit' ? <div className="toolkit-grid">{curated.map(({task,activity:a})=><article className="toolkit-card" key={task.id}><span className="eyebrow">ALWAYS AVAILABLE · {a.work.quickMinutes} MIN {a.work.quickMinutes>=15?'SETUP':'APPLICATION'}</span><h2>{task.title}</h2><p>{a.work.output}</p><p className="small">{a.work.app} · {a.work.level}</p><button className="button primary" onClick={()=>navigate({track:null,day:null,view:'toolkit',task:task.id})}>Use this template<ArrowRight size={16}/></button></article>)}</div> : <>
       <div className="task-search"><label className="catalogue-search"><Search size={18}/><span className="sr-only">Search both tracks</span><input type="search" aria-label="Search both tracks" placeholder="Try meeting minutes" value={filters.search} onChange={e=>patch({search:e.target.value})}/></label>
         <button className="button secondary" aria-expanded={showFilters} aria-controls="search-filters" onClick={()=>setShowFilters(!showFilters)}>Filters</button>
