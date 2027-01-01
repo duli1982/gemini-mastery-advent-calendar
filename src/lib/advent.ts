@@ -6,6 +6,8 @@ export const adventReminderKey='smarter-work:2027:reminders';
 export const adventAvailable=(day:number,now=new Date(),review=false)=>campaignAvailable(2027,day,now,review);
 export const adventBooksAvailable=(now=new Date(),review=false)=>adventAvailable(24,now,review);
 export const adventSeason=(now=new Date())=>now.getFullYear()===2027&&now.getMonth()===11;
+/** Keep the calendar off everyday pages until the month before its first door opens. */
+export const adventPromoted=(now=new Date(),review=false)=>review||now>=new Date(2027,10,1);
 export const emptyCampaign=():Progress=>({});
 export function validateCampaign(data:unknown):Progress{
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid 2027 calendar progress.');

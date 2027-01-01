@@ -1,0 +1,101 @@
+import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
+import { test, expect } from './fixtures'
+
+const site = 'http://127.0.0.1:3007'
+const accessible = async (page: Page) =>
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map(v => v.id)).toEqual([])
+const fits = async (page: Page) =>
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+test.beforeEach(async ({ page }) => { await page.clock.install({ time: new Date('2027-01-04T10:00:00Z') }) })
+
+test('everyday searches offer quick templates or the closest matches', async ({ page }) => {
+  await page.goto(site + '/?view=discover&q=reply+to+an+email')
+  await page.getByRole('button', { name: 'Reply to an email', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText('Reply to an email')
+  await page.goto(site + '/?view=discover&q=job+description')
+  await expect(page.getByRole('heading', { name: 'Closest matches' })).toBeVisible()
+  await accessible(page)
+  await page.getByRole('searchbox').fill('emial')
+  await expect(page.getByText('Showing results for “email”.')).toBeVisible()
+})
+
+test('a person can write, edit, favourite and copy their own prompt from Home', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.setViewportSize({ width: 320, height: 820 })
+  await page.goto(site + '/?view=saved')
+  await page.getByRole('button', { name: 'Write your own prompt' }).click()
+  await page.getByLabel('Prompt name').fill('Client update')
+  await page.getByLabel('Prompt text').fill('Draft an update.')
+  await accessible(page)
+  await page.getByRole('button', { name: 'Save prompt' }).click()
+  await page.getByRole('button', { name: 'Edit Client update' }).click()
+  await page.getByLabel('Prompt text').fill('Draft a short update.')
+  await page.getByRole('button', { name: 'Save prompt' }).click()
+  await page.getByRole('button', { name: 'Favourite Client update' }).click()
+  await expect(page.getByRole('button', { name: 'Favourite Client update' })).toHaveAttribute('aria-pressed', 'true')
+  await fits(page)
+  await accessible(page)
+  await page.goto(site + '/')
+  await page.getByRole('button', { name: 'Copy prompt: Client update' }).click()
+  await expect(page.getByText('Copied. Ready for your approved Google tool.')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Draft a short update.')
+  await fits(page)
+  await accessible(page)
+  await page.goto(site + '/?view=saved')
+  await page.getByRole('button', { name: 'Remove Client update' }).click()
+  await page.getByRole('button', { name: 'Undo prompt removal' }).click()
+  await expect(page.getByRole('heading', { name: 'Client update' })).toBeVisible()
+})
+
+test('a workflow step can be customised, saved and reopened', async ({ page }) => {
+  await page.goto(site + '/?view=workflows&workflow=weekly-report')
+  const step = page.locator('#step-1')
+  await step.getByText('Customise this prompt', { exact: true }).click()
+  await step.getByLabel('Audience', { exact: true }).fill('Team leads')
+  await step.getByRole('button', { name: 'Save my template' }).click()
+  await expect(step.getByText('Template saved in My Workspace.')).toBeVisible()
+  await accessible(page)
+  await page.getByRole('button', { name: 'My Workspace', exact: true }).click()
+  await page.getByRole('button', { name: 'Open source activity' }).click()
+  await expect(page).toHaveURL(/workflow=weekly-report/)
+})
+
+test('a damaged prompt leaves the others and the backup usable', async ({ page }) => {
+  await page.goto(site + '/?view=saved')
+  await page.evaluate(() => {
+    const good = { id: 'template-good', activityId: 'own-prompt', name: 'Good prompt', prompt: 'Draft.', updatedAt: '2027-01-01T10:00:00Z',
+      options: { audience: '', tone: '', format: '', outcome: '', language: '', requirements: '' } }
+    localStorage.setItem('smarter-work:workspace:templates:v1', JSON.stringify([good, { ...good, id: 'template-bad', updatedAt: 'no' }]))
+  })
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Good prompt' })).toBeVisible()
+  await expect(page.getByText(/One saved prompt is damaged/)).toBeVisible()
+  await accessible(page)
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export toolkit backup' }).click()
+  await download
+  await page.getByRole('button', { name: 'Remove damaged' }).click()
+  await expect(page.getByText(/One saved prompt is damaged/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Good prompt' })).toBeVisible()
+})
+
+test('used marks stay with one quick template', async ({ page }) => {
+  await page.goto(site + '/?view=toolkit&start=write')
+  await page.getByRole('button', { name: 'Mark as used at work' }).click()
+  await expect(page.getByRole('button', { name: 'Used in my work' })).toBeVisible()
+  await page.goto(site + '/?view=toolkit&start=thread')
+  await expect(page.getByRole('button', { name: 'Mark as used at work' })).toBeVisible()
+  await page.goto(site + '/?view=toolkit&start=write')
+  await expect(page.getByRole('button', { name: 'Used in my work' })).toBeVisible()
+})
+
+test('Home shows the December calendar only when it is close', async ({ page }) => {
+  await page.goto(site + '/')
+  await expect(page.getByRole('heading', { name: 'Start with a task' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Advent Calendar 2027' })).toHaveCount(0)
+  await page.clock.setSystemTime(new Date('2027-11-02T10:00:00Z'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Advent Calendar 2027' })).toBeVisible()
+})

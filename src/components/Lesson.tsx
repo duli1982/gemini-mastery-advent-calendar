@@ -5,6 +5,7 @@ import { practices } from '../content';
 import { downloadPractice, exercisePrompt } from '../lib/download';
 import { unlockTime } from '../lib/core';
 import {defaultOptions,readTemplates,writeTemplates} from '../lib/templates'
+import {useWorkspace} from '../lib/useWorkspace'
 import WorkPanel from './WorkPanel';
 
 interface Props { activity: Activity; progress: ActivityProgress; unlocked: boolean; workOnly?: boolean; onClose: () => void; onMove: (day: number) => void; onRelated: () => void; onToggle: (field: 'tried' | 'saved' | 'used') => void; notify: (text: string) => void }
@@ -27,6 +28,14 @@ export default function Lesson({ activity: a, progress, unlocked, workOnly = fal
       window.dispatchEvent(new Event('workspace-updated'));
       notify(bookmarked?'Template removed from My Workspace.':'Template saved in My Workspace.');
     }catch(error){notify(error instanceof Error?error.message:'Unable to save this template.')}
+  };
+  // Quick templates share an activity, so each one keeps its own "used" mark.
+  const {workspace,update}=useWorkspace();
+  const used=start?workspace.usedStarts.includes(start):progress.used;
+  const toggleUsed=()=>{
+    if(!start){onToggle('used');return;}
+    const stored=update(s=>({...s,usedStarts:s.usedStarts.includes(start)?s.usedStarts.filter(id=>id!==start):[...s.usedStarts,start]}));
+    if(!stored)notify('This mark could not be saved in this browser.');
   };
   const saved=start?bookmarked:progress.saved;
   const ref = useRef<HTMLDialogElement>(null);
@@ -88,7 +97,7 @@ export default function Lesson({ activity: a, progress, unlocked, workOnly = fal
         </>}
       </div>
       {feedback && <div className="lesson-feedback" role="status">{feedback}</div>}
-      <footer className="lesson-footer">{!workOnly && <div className="lesson-navigation"><button className="icon-button" aria-label="Previous day" disabled={a.day === 1} onClick={() => onMove(a.day - 1)}><ArrowLeft size={18} /></button><span>{a.day} / 24</span><button className="icon-button" aria-label="Next day" disabled={a.day === 24} onClick={() => onMove(a.day + 1)}><ArrowRight size={18} /></button></div>}{(unlocked || workOnly) && <div className="lesson-actions"><button className={`button secondary ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={()=>start?toggleBookmark():onToggle('saved')}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'} /><span>{saved ? 'Saved' : 'Save'}</span></button><button className={`button secondary ${progress.used ? 'is-saved' : ''}`} aria-pressed={progress.used} onClick={()=>onToggle('used')}><BriefcaseBusiness size={16}/>{progress.used ? 'Used in my work' : 'Mark as used at work'}</button>{!workOnly && <button className={`button ${progress.tried ? 'completed' : 'primary'}`} aria-pressed={progress.tried} onClick={() => onToggle('tried')}><Check size={17} />{progress.tried ? 'Tried it' : 'Mark as tried'}</button>}</div>}</footer>
+      <footer className="lesson-footer">{!workOnly && <div className="lesson-navigation"><button className="icon-button" aria-label="Previous day" disabled={a.day === 1} onClick={() => onMove(a.day - 1)}><ArrowLeft size={18} /></button><span>{a.day} / 24</span><button className="icon-button" aria-label="Next day" disabled={a.day === 24} onClick={() => onMove(a.day + 1)}><ArrowRight size={18} /></button></div>}{(unlocked || workOnly) && <div className="lesson-actions"><button className={`button secondary ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={()=>start?toggleBookmark():onToggle('saved')}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'} /><span>{saved ? 'Saved' : 'Save'}</span></button><button className={`button secondary ${used ? 'is-saved' : ''}`} aria-pressed={used} onClick={toggleUsed}><BriefcaseBusiness size={16}/>{used ? 'Used in my work' : 'Mark as used at work'}</button>{!workOnly && <button className={`button ${progress.tried ? 'completed' : 'primary'}`} aria-pressed={progress.tried} onClick={() => onToggle('tried')}><Check size={17} />{progress.tried ? 'Tried it' : 'Mark as tried'}</button>}</div>}</footer>
     </div>
   </dialog>;
 }

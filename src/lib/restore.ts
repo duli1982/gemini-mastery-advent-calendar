@@ -1,6 +1,6 @@
 import {readCampaign,mergeCampaign,adventKey} from './advent';
 import {readLearning,mergeLearning,learningKey} from './learning';
-import {readWorkspaceBackup,readTemplates,mergeTemplates,templatesKey} from './templates';
+import {readWorkspaceBackup,readTemplates,mergeTemplates,templatesKey,templatesText} from './templates';
 import {readWorkspace,mergeWorkspace,workspaceKey} from './workspace';
 import {readProgress,mergeProgress,progressKey} from './core';
 /** Validate the entire import, then roll back all written keys if persistence fails. */
@@ -14,7 +14,7 @@ export function restoreBackup(storage:Pick<Storage,'getItem'|'setItem'|'removeIt
  const entries:[string,string][]=[
   [adventKey,JSON.stringify(campaign2027)],
   [learningKey,JSON.stringify(learning)],
-  [templatesKey,JSON.stringify(templates)],[workspaceKey,JSON.stringify(organisation)],
+  [templatesKey,templatesText(storage,templates)],[workspaceKey,JSON.stringify(organisation)],
   ...(['business','guided'] as const).map(track=>[progressKey(track),JSON.stringify(Object.fromEntries(Object.entries(progress).filter(([id])=>id.startsWith(track+'-'))))] as [string,string])
  ];
  const previous=entries.map(([key])=>[key,storage.getItem(key)] as const);let written=0;

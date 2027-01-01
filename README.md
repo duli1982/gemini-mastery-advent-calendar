@@ -14,6 +14,15 @@ From the People, to the People. Practical ways to use AI in everyday work, colle
 
 A complete 2026 edition of the original Gemini Mastery advent calendar: one React application, two tracks, 48 fully authored activities and two PDF workbooks. The previous edition remains available in the repository's Git history.
 
+## Everyday use
+
+- **Search** covers quick templates, workflows, lessons, discoveries and recipes. When nothing matches every word, it corrects one-letter typing mistakes and shows the closest matches. Everyday words and their site equivalents are listed in `src/lib/search.ts`; add new ones there.
+- **My prompts** appear on Home: favourites first, or the three latest when none is marked. In My Workspace, people can write, edit, favourite, remove and restore prompts.
+- **Workflows** have Customise this prompt on the quick path and on every step.
+- A damaged saved prompt no longer hides the others or blocks a backup. It is kept until the person removes it.
+- Used at work is stored separately for each quick template.
+- Home links to the 2027 calendar from 1 November 2027. Direct links and search still reach it earlier.
+
 ## Run locally
 
 Requires Node.js 22+ and npm.
@@ -34,7 +43,7 @@ The production preview is http://127.0.0.1:3007. Cloudflare has separate public 
 
 ## Calendar and learner behavior
 
-- First-time visitors see a short How to use guide explaining both tracks, Open / Try / Keep, work versus practice prompts, local progress and calendar access. Closing it is remembered under the edition-specific welcome key, independently of progress. The permanent header button reopens it; Escape closes it and manual opening restores focus to that button. Incoming lesson/toolkit links are preserved, with only one modal open at a time. If storage is blocked, it remains dismissible for the current visit and explains why it may reappear.
+- The How to use button in the header opens a short guide explaining both tracks, Open / Try / Keep, work versus practice prompts, local progress and calendar access. It never opens by itself. Escape closes it and returns focus to the button. Incoming lesson/toolkit links are preserved, with only one modal open at a time.
 - Guided Learning is a four-chapter sequence; Business Activities is a practical departmental collection. Neither track requires completion of earlier lessons.
 - Stable lesson links: `?track=guided&day=21` or `?track=business&day=5`. Task discovery is `?view=discover`, combined saves are `?view=saved`, and the year-round toolkit is `?view=toolkit` (for example `?view=toolkit&task=email`). Invalid and mixed routes show the chooser. Browser back/forward works.
 - Day N unlocks at 00:00 on December N, 2026 in the visitor's local timezone. It stays available in January 2027 and later. Both full workbooks unlock December 24.

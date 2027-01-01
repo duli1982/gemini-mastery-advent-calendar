@@ -1,4 +1,5 @@
 import {starts} from '../content/starts'
+import {workflows} from '../content/workflows'
 import {adventIds} from '../content/adventIds';
 import {emptyCampaign,validateCampaign} from './advent';
 import {emptyLearning,validateLearning,type LearningState} from './learning';
@@ -7,24 +8,57 @@ import type { Activity, Progress } from '../types';
 import { backupText, parseBackup } from './core';
 export interface PromptOptions { audience:string; tone:string; format:string; outcome:string; language:string; requirements:string }
 export const defaultOptions:PromptOptions = {audience:'Colleagues',tone:'Clear and professional',format:'Use the workflow output template',outcome:'',language:'English',requirements:''};
-export interface SavedTemplate { id:string; activityId:string; name:string; prompt:string; options:PromptOptions; updatedAt:string; start?:string }
+export interface SavedTemplate { id:string; activityId:string; name:string; prompt:string; options:PromptOptions; updatedAt:string; start?:string; favourite?:boolean }
 export const templatesKey = 'smarter-work:workspace:templates:v1';
+export const maxTemplates = 100;
+/** Source of a prompt the person wrote, which has no activity behind it. */
+export const ownPromptId = 'own-prompt';
+export const workflowTemplateId = (workflowId:string) => 'workflow-'+workflowId;
+export const workflowFromTemplate = (activityId:string) => workflows.find(w=>workflowTemplateId(w.id)===activityId)?.id;
+const knownSource = (id:string) => /^(business|guided)-(0[1-9]|1[0-9]|2[0-4])$/.test(id) || adventIds.includes(id) || id===ownPromptId || !!workflowFromTemplate(id);
 export function buildPrompt(base:string, options:PromptOptions) {
   return base + '\n\nAdapt the deliverable\n' + Object.entries(options).filter(([,v])=>v.trim()).map(([k,v])=>`${k[0].toUpperCase()+k.slice(1)}: ${v.trim()}`).join('\n') + '\n\nIdentify missing inputs. Separate evidence from assumptions. Flag facts and calculations that I must verify before use.';
 }
 export function validateTemplates(data:unknown):SavedTemplate[] {
-  if(!Array.isArray(data) || data.length>100) throw Error('Choose a workspace backup containing up to 100 templates.');
+  if(!Array.isArray(data) || data.length>maxTemplates) throw Error('Choose a workspace backup containing up to 100 templates.');
   const ids=new Set<string>();
   return data.map(t=>{
-    if(!t || typeof t!=='object' || !/^template-[a-zA-Z0-9-]+$/.test(t.id) || ids.has(t.id) || (!/^(business|guided)-(0[1-9]|1[0-9]|2[0-4])$/.test(t.activityId) && !adventIds.includes(t.activityId)) || typeof t.name!=='string' || !t.name.trim() || t.name.length>150 || typeof t.prompt!=='string' || t.prompt.length>20000 || !t.options || typeof t.updatedAt!=='string' || !Number.isFinite(Date.parse(t.updatedAt))) throw Error('The backup contains an invalid prompt template.');
+    if(!t || typeof t!=='object' || !/^template-[a-zA-Z0-9-]+$/.test(t.id) || ids.has(t.id) || !knownSource(t.activityId) || typeof t.name!=='string' || !t.name.trim() || t.name.length>150 || typeof t.prompt!=='string' || t.prompt.length>20000 || !t.options || typeof t.updatedAt!=='string' || !Number.isFinite(Date.parse(t.updatedAt))) throw Error('The backup contains an invalid prompt template.');
     ids.add(t.id);
     const options = Object.fromEntries(Object.keys(defaultOptions).map(k=>{ const v=t.options[k]; if(typeof v!=='string' || v.length>2000) throw Error('The backup contains invalid template options.'); return [k,v]; })) as unknown as PromptOptions;
     if(t.start!==undefined && !starts.some(s=>s.id===t.start && t.activityId==='business-'+String(s.day).padStart(2,'0'))) throw Error('Invalid template source.');
-    return {id:t.id,activityId:t.activityId,...(t.start?{start:t.start}:{}),name:t.name,prompt:t.prompt,options,updatedAt:t.updatedAt};
+    if(t.favourite!==undefined && typeof t.favourite!=='boolean') throw Error('Invalid favourite setting.');
+    return {id:t.id,activityId:t.activityId,...(t.start?{start:t.start}:{}),...(t.favourite?{favourite:true}:{}),name:t.name,prompt:t.prompt,options,updatedAt:t.updatedAt};
   });
 }
-export function readTemplates(storage:Pick<Storage,'getItem'>) { return validateTemplates(JSON.parse(storage.getItem(templatesKey)||'[]')); }
-export function writeTemplates(storage:Pick<Storage,'setItem'>, templates:SavedTemplate[]) {storage.setItem(templatesKey,JSON.stringify(validateTemplates(templates)));}
+/** Separate usable prompts from damaged ones, so one bad entry cannot hide the rest. */
+function storedTemplates(storage:Pick<Storage,'getItem'>) {
+  const data:unknown=JSON.parse(storage.getItem(templatesKey)||'[]');
+  if(!Array.isArray(data)) throw Error('Saved prompts could not be read.');
+  const usable:SavedTemplate[]=[], damaged:unknown[]=[];
+  for(const entry of data) {
+    try {
+      const [item]=validateTemplates([entry]);
+      if(usable.some(other=>other.id===item.id)) damaged.push(entry); else usable.push(item);
+    } catch { damaged.push(entry); }
+  }
+  return {usable,damaged};
+}
+export const readTemplates = (storage:Pick<Storage,'getItem'>) => storedTemplates(storage).usable;
+export const damagedTemplates = (storage:Pick<Storage,'getItem'>) => storedTemplates(storage).damaged;
+/** Stored text for a new list. Damaged entries stay until the person removes them. */
+export const templatesText = (storage:Pick<Storage,'getItem'>, templates:SavedTemplate[]) =>
+  JSON.stringify([...validateTemplates(templates),...damagedTemplates(storage)]);
+export function removeDamagedTemplates(storage:Pick<Storage,'getItem'|'setItem'>) {
+  storage.setItem(templatesKey,JSON.stringify(readTemplates(storage)));
+}
+/** Favourites for Home, or the three latest prompts when none is marked. */
+export function homeTemplates(templates:SavedTemplate[]) {
+  const latest=templates.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+  const favourites=latest.filter(t=>t.favourite);
+  return favourites.length?favourites.slice(0,6):latest.slice(0,3);
+}
+export function writeTemplates(storage:Pick<Storage,'getItem'|'setItem'>, templates:SavedTemplate[]) {storage.setItem(templatesKey,templatesText(storage,templates));}
 export function workspaceBackup(progress:Progress,templates:SavedTemplate[],organisation:Workspace=emptyWorkspace(),learning:LearningState=emptyLearning(),campaign2027:Progress=emptyCampaign()) {return JSON.stringify({format:'smarter-work-workspace',version:5,campaign2027:validateCampaign(campaign2027),learning:validateLearning(learning),organisation:validateWorkspace(organisation),legacy:JSON.parse(backupText(progress)),templates:validateTemplates(templates)},null,2);}
 export const maxBackupBytes=10_000_000;
 export function readWorkspaceBackup(text:string) {

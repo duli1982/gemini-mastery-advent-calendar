@@ -101,3 +101,16 @@
   .lesson-scroll .work-panel .work-privacy { margin-top: 10px; }
   .lesson-scroll .work-panel .work-facts { margin-block: 12px; }
 }
+
+/* Saved prompts on Home and the prompt editor */
+.home-prompts { padding-top: 24px; }
+.home-prompt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 14px; }
+.home-prompt-list article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: white; border: 1px solid var(--rule); border-radius: 12px; }
+.home-prompt-list h3 { flex: 1 1 130px; min-width: 0; margin: 0; font-size: 16px; overflow-wrap: anywhere; color: var(--ink); }
+.home-prompt-list .copy-control { margin: 0; }
+.prompt-editor { padding: 18px; margin-block: 14px; background: white; border: 1px solid var(--rule); border-radius: 14px; color: var(--ink); }
+.catalogue-card .prompt-editor { padding: 0; margin: 0; border: 0; }
+.prompt-editor h3 { margin: 0; }
+.prompt-editor :is(input, textarea) { width: 100%; padding: 12px; font: inherit; color: var(--ink); background: white; border: 1px solid #7d8ba2; border-radius: 8px; }
+.personal-templates .catalogue-card .work-actions { flex-wrap: wrap; }
+.closest-matches p { color: var(--ink); }
