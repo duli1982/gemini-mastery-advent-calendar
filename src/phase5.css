@@ -1,18 +1,25 @@
 /* Task choices and recent work */
-.task-options, .recent-tasks {
+.task-options,
+.recent-tasks {
   margin: 18px 0;
   padding: clamp(14px, 2vw, 24px);
   background: #e3f6f1;
   border: 1px solid #b5ddd5;
   border-radius: 16px;
 }
-.task-options h2, .recent-tasks h2 { font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; }
-.task-options > div, .recent-tasks > div {
+.task-options h2,
+.recent-tasks h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  margin: 0 0 14px;
+}
+.task-options > div,
+.recent-tasks > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 9px;
 }
-.task-options div button, .recent-tasks div button {
+.task-options div button,
+.recent-tasks div button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,91 +33,374 @@
   border-radius: 10px;
   gap: 8px;
 }
-.task-options div button:hover, .recent-tasks div button:hover { border-color: var(--teal); color: var(--teal); }
-.task-options div button svg, .recent-tasks div button svg { flex-shrink: 0; color: var(--teal); }
-.task-options .text-button, .recent-tasks .text-button { margin-top: 12px; }
-.task-search { display: flex; gap: 10px; align-items: stretch; margin: 15px 0; }
-.task-search .catalogue-search { flex: 1; min-width: 0; border: 1px solid #8da6b6; background: white; }
-.task-search input { font-size: 16px; }
-.filters-closed { display: none; }
-#search-filters .catalogue-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.show-results { margin: 18px auto; }
-.discovery-page .discovery-heading p { max-width: 65ch; }
-.discovery-page .discovery-nav { margin-block: 14px; }
-.discovery-page .catalogue-grid { margin-top: 12px; }
-.discovery-page .results-heading { margin-top: 8px; }
-.discovery-page #archive-saves { margin-top: 24px; }
-.discovery-page .text-button, .phase2-page .text-button { min-height: 36px; }
-.workflow-step:focus { outline: 3px solid var(--teal); outline-offset: 3px; }
-@media (max-width: 760px) {
-  #search-filters .catalogue-filters { grid-template-columns: 1fr; }
-  .discovery-page .discovery-heading { padding-block: 14px; }
-  .discovery-page .discovery-heading h1 { font-size: 26px; }
-  .discovery-page .discovery-heading p, .discovery-page .discovery-heading .eyebrow { display: none; }
-  .discovery-page .discovery-nav { gap: 6px; margin-block: 8px; }
-  .discovery-page .discovery-nav button { padding: 8px 10px; font-size: 13px; }
-  .discovery-page .task-options { margin-top: 10px; }
-  .task-options div button, .recent-tasks div button { padding: 10px 12px; }
-  .task-options > div, .recent-tasks > div { gap: 6px; }
-  .platform-home .home-shortcuts button { padding: 9px; gap: 4px; }
-  .platform-home .home-shortcuts svg:first-child { padding: 4px; }
-  .platform-home .quick-start { padding-block: 12px; }
-  .platform-home .task-hero { padding-block: 18px; }
-  .platform-home .task-hero h1 { font-size: 28px; }
-  .platform-home .task-hero p { margin-block: 8px; }
-  .platform-home .home-search { margin-top: 12px; }
-  .advent-page .advent-grid { gap: 10px; }
-  .advent-page .advent-card .advent-card-open { gap: 6px; padding: 14px 16px 54px; }
-  .advent-page .advent-card.locked .advent-card-open { padding-bottom: 14px; }
-  .advent-card .advent-present, .advent-card-open > p { display: none; }
-  .advent-card .advent-card-open h2 { font-size: 17px; margin: 0; }
-  .advent-page .advent-card .advent-card-top strong { font-size: 22px; }
-  .advent-page .advent-card .advent-card-top { min-height: 0; }
-  .workspace-board .workspace-counts { gap: 8px; }
-  .workflow-detail .workflow-overview { gap: 8px; }
-  .workflow-detail .workflow-overview > div { padding: 14px; }
-  .workflow-detail .workflow-step { padding: 14px; }
-  .lesson-scroll .work-panel > .work-actions { position: sticky; top: 0; z-index: 1; background: white; padding-block: 8px; }
-  .lesson-scroll .work-panel > .work-actions :is(a,button:last-child) { font-size: 12px; padding: 8px; }
-  .lesson-scroll .work-panel > .work-actions button:first-child { width: 100%; }
-  .lesson-scroll .work-panel :is(button,input,summary,select) { scroll-margin-top: 160px; }
+.task-options div button:hover,
+.recent-tasks div button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
 }
-.mobile-step { display: none; }
-.saved .empty-saves { padding: 14px 18px; }
-.saved .empty-saves :is(h2,h3) { font-size: 18px; margin: 0 0 5px; }
-.saved .empty-saves > p, .saved .empty-saves .eyebrow, .saved .empty-saves .catalogue-grid { display:none; }
-.saved .empty-saves .button { margin: 0; min-height: 36px; padding: 7px 12px; }
-.saved .empty-saves:focus > p { display:block; }
-.task-options > div { grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); }
-@media (max-width:760px) {
-  .discovery-page.saved .discovery-heading p { display:block; }
-  .discovery-page .discovery-heading { margin-bottom: 12px; }
-  .discovery-page .discovery-heading h1 { margin-bottom: 0; }
-  .discovery-page.discover .discovery-nav { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .discovery-page.discover .discovery-nav button { padding: 7px 4px; font-size: 12px; }
-  .discovery-page.discover .discovery-nav svg { display:none; }
-  .mobile-step { display: flex; width:100%; min-height: 44px; align-items:center; justify-content:space-between; color: var(--teal); font-weight:700; text-align:left; }
-  .mobile-step::after { content:'+'; font-size: 22px; }
-  .mobile-step[aria-expanded=true]::after { content:'−'; }
-  .step-body.closed { display:none; }
-  .step-body .eyebrow { margin-top:10px; }
-  .step-body h2 { font-size: 20px; }
-  .workflow-detail .workflow-step:has(.mobile-step) { padding: 8px 14px; }
-  .lesson-scroll .work-panel > .work-actions { position:sticky; top:0; }
-  .lesson-scroll .work-panel > .work-actions button:first-child { width:100%; }
-  .lesson-scroll .work-panel .work-privacy { margin-top: 10px; }
-  .lesson-scroll .work-panel .work-facts { margin-block: 12px; }
+.task-options div button svg,
+.recent-tasks div button svg {
+  flex-shrink: 0;
+  color: var(--teal);
+}
+.task-options .text-button,
+.recent-tasks .text-button {
+  margin-top: 12px;
+}
+.task-search {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin: 15px 0;
+}
+.task-search .catalogue-search {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #8da6b6;
+  background: white;
+}
+.task-search input {
+  font-size: 16px;
+}
+.filters-closed {
+  display: none;
+}
+#search-filters .catalogue-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.show-results {
+  margin: 18px auto;
+}
+.discovery-page .discovery-heading p {
+  max-width: 65ch;
+}
+.discovery-page .discovery-nav {
+  margin-block: 14px;
+}
+.discovery-page .catalogue-grid {
+  margin-top: 12px;
+}
+.discovery-page .results-heading {
+  margin-top: 8px;
+}
+.discovery-page #archive-saves {
+  margin-top: 24px;
+}
+.discovery-page .text-button,
+.phase2-page .text-button {
+  min-height: 36px;
+}
+.workflow-step:focus {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  #search-filters .catalogue-filters {
+    grid-template-columns: 1fr;
+  }
+  .discovery-page .discovery-heading {
+    padding-block: 14px;
+  }
+  .discovery-page .discovery-heading h1 {
+    font-size: 26px;
+  }
+  .discovery-page .discovery-heading p,
+  .discovery-page .discovery-heading .eyebrow {
+    display: none;
+  }
+  .discovery-page .discovery-nav {
+    gap: 6px;
+    margin-block: 8px;
+  }
+  .discovery-page .discovery-nav button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .discovery-page .task-options {
+    margin-top: 10px;
+  }
+  .task-options div button,
+  .recent-tasks div button {
+    padding: 10px 12px;
+  }
+  .task-options > div,
+  .recent-tasks > div {
+    gap: 6px;
+  }
+  .platform-home .home-shortcuts button {
+    padding: 9px;
+    gap: 4px;
+  }
+  .platform-home .home-shortcuts svg:first-child {
+    padding: 4px;
+  }
+  .platform-home .quick-start {
+    padding-block: 12px;
+  }
+  .platform-home .task-hero {
+    padding-block: 18px;
+  }
+  .platform-home .task-hero h1 {
+    font-size: 28px;
+  }
+  .platform-home .task-hero p {
+    margin-block: 8px;
+  }
+  .platform-home .home-search {
+    margin-top: 12px;
+  }
+  .advent-page .advent-grid {
+    gap: 10px;
+  }
+  .advent-page .advent-card .advent-card-open {
+    gap: 6px;
+    padding: 14px 16px 54px;
+  }
+  .advent-page .advent-card.locked .advent-card-open {
+    padding-bottom: 14px;
+  }
+  .advent-card .advent-present,
+  .advent-card-open > p {
+    display: none;
+  }
+  .advent-card .advent-card-open h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .advent-page .advent-card .advent-card-top strong {
+    font-size: 22px;
+  }
+  .advent-page .advent-card .advent-card-top {
+    min-height: 0;
+  }
+  .workspace-board .workspace-counts {
+    gap: 8px;
+  }
+  .workflow-detail .workflow-overview {
+    gap: 8px;
+  }
+  .workflow-detail .workflow-overview > div {
+    padding: 14px;
+  }
+  .workflow-detail .workflow-step {
+    padding: 14px;
+  }
+  .lesson-scroll .work-panel > .work-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: white;
+    padding-block: 8px;
+  }
+  .lesson-scroll .work-panel > .work-actions :is(a, button:last-child) {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .lesson-scroll .work-panel > .work-actions button:first-child {
+    width: 100%;
+  }
+  .lesson-scroll .work-panel :is(button, input, summary, select) {
+    scroll-margin-top: 160px;
+  }
+}
+.mobile-step {
+  display: none;
+}
+.saved .empty-saves {
+  padding: 14px 18px;
+}
+.saved .empty-saves :is(h2, h3) {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+.saved .empty-saves > p,
+.saved .empty-saves .eyebrow,
+.saved .empty-saves .catalogue-grid {
+  display: none;
+}
+.saved .empty-saves .button {
+  margin: 0;
+  min-height: 36px;
+  padding: 7px 12px;
+}
+.saved .empty-saves:focus > p {
+  display: block;
+}
+.task-options > div {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+@media (max-width: 760px) {
+  .discovery-page.saved .discovery-heading p {
+    display: block;
+  }
+  .discovery-page .discovery-heading {
+    margin-bottom: 12px;
+  }
+  .discovery-page .discovery-heading h1 {
+    margin-bottom: 0;
+  }
+  .discovery-page.discover .discovery-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .discovery-page.discover .discovery-nav button {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+  .discovery-page.discover .discovery-nav svg {
+    display: none;
+  }
+  .mobile-step {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--teal);
+    font-weight: 700;
+    text-align: left;
+  }
+  .mobile-step::after {
+    content: '+';
+    font-size: 22px;
+  }
+  .mobile-step[aria-expanded='true']::after {
+    content: '−';
+  }
+  .step-body.closed {
+    display: none;
+  }
+  .step-body .eyebrow {
+    margin-top: 10px;
+  }
+  .step-body h2 {
+    font-size: 20px;
+  }
+  .workflow-detail .workflow-step:has(.mobile-step) {
+    padding: 8px 14px;
+  }
+  .lesson-scroll .work-panel > .work-actions {
+    position: sticky;
+    top: 0;
+  }
+  .lesson-scroll .work-panel > .work-actions button:first-child {
+    width: 100%;
+  }
+  .lesson-scroll .work-panel .work-privacy {
+    margin-top: 10px;
+  }
+  .lesson-scroll .work-panel .work-facts {
+    margin-block: 12px;
+  }
 }
 
 /* Saved prompts on Home and the prompt editor */
-.home-prompts { padding-top: 24px; }
-.home-prompt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 14px; }
-.home-prompt-list article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: white; border: 1px solid var(--rule); border-radius: 12px; }
-.home-prompt-list h3 { flex: 1 1 130px; min-width: 0; margin: 0; font-size: 16px; overflow-wrap: anywhere; color: var(--ink); }
-.home-prompt-list .copy-control { margin: 0; }
-.prompt-editor { padding: 18px; margin-block: 14px; background: white; border: 1px solid var(--rule); border-radius: 14px; color: var(--ink); }
-.catalogue-card .prompt-editor { padding: 0; margin: 0; border: 0; }
-.prompt-editor h3 { margin: 0; }
-.prompt-editor :is(input, textarea) { width: 100%; padding: 12px; font: inherit; color: var(--ink); background: white; border: 1px solid #7d8ba2; border-radius: 8px; }
-.personal-templates .catalogue-card .work-actions { flex-wrap: wrap; }
-.closest-matches p { color: var(--ink); }
+.home-prompts {
+  padding-top: 24px;
+}
+.home-prompt-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.home-prompt-list article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.home-prompt-list h3 {
+  flex: 1 1 130px;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.home-prompt-list .copy-control {
+  margin: 0;
+}
+.prompt-editor {
+  padding: 18px;
+  margin-block: 14px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.catalogue-card .prompt-editor {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.prompt-editor h3 {
+  margin: 0;
+}
+.prompt-editor :is(input, textarea) {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #7d8ba2;
+  border-radius: 8px;
+}
+.personal-templates .catalogue-card .work-actions {
+  flex-wrap: wrap;
+}
+.closest-matches p {
+  color: var(--ink);
+}
+
+/* Blanks in prompts, grouped templates and folded workflow sections */
+.fill-blanks {
+  flex: 1 1 100%;
+  margin-block: 12px;
+}
+.fill-blanks summary,
+.workflow-extra > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 44px;
+  display: list-item;
+  padding-block: 10px;
+}
+.fill-blanks .builder-grid label {
+  overflow-wrap: anywhere;
+}
+.fill-blanks .builder-grid input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #7d8ba2;
+  border-radius: 8px;
+}
+.workflow-extra {
+  margin-top: 12px;
+  padding: 8px 20px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.workflow-extra > summary {
+  font-size: 18px;
+}
+.template-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  margin-block: 24px;
+}
+.template-groups h2 {
+  font-size: 20px;
+}

@@ -2,7 +2,8 @@ import { test, expect } from './fixtures';
 import { mkdirSync } from 'node:fs';
 
 test('landing page, both tracks, filters, separate saved and tried progress', async ({ page }) => {
-  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /What do you need to/ })).toBeVisible();
   await page.getByRole('button', { name: 'Explore the learning journey' }).click();
@@ -35,7 +36,9 @@ test('landing page, both tracks, filters, separate saved and tried progress', as
 test('deep links, browser history, keyboard and focus return', async ({ page }) => {
   await page.goto('/?track=business&day=5');
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Studio: Incoming Request to Brief', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('dialog').getByRole('heading', { name: 'Studio: Incoming Request to Brief', exact: true }),
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close activity' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('button', { name: 'Copy activity link' })).toBeFocused();
@@ -63,7 +66,12 @@ test('practice tabs, actual CSV download and copy fallback', async ({ page }) =>
   const file = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download CSV' }).click();
   expect((await file).suggestedFilename()).toBe('dirty-fictional-training.csv');
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) }, configurable: true }));
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => Promise.reject(new Error('blocked')) },
+      configurable: true,
+    }),
+  );
   await page.getByRole('button', { name: 'Copy example' }).click();
   await expect(page.getByRole('textbox', { name: 'Select this text and copy it manually' })).toBeVisible();
 });
@@ -80,7 +88,13 @@ test('both PDF workbook downloads use the selected track', async ({ page }) => {
 });
 
 test('storage failure keeps activities usable and gives feedback', async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('blocked');
+      },
+    });
+  });
   await page.goto('/?track=guided&day=1');
   await page.getByRole('button', { name: 'Mark as tried', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Tried it', exact: true })).toBeVisible();

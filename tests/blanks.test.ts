@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fillBlanks, findBlanks } from '../src/lib/blanks';
+import { allActivities } from '../src/content';
+import { starts, taskActivity } from '../src/content/starts';
+import { findStarts } from '../src/lib/search';
+
+test('blanks are listed once, in order', () => {
+  assert.deepEqual(findBlanks('To [recipient] about [topic]. Thank [recipient].'), ['recipient', 'topic']);
+  assert.deepEqual(findBlanks('No blanks, a[1] and [] stay.'), []);
+});
+
+test('filled blanks are replaced everywhere and empty ones keep their brackets', () => {
+  const prompt = 'To [recipient] about [topic]. Thank [recipient].';
+  assert.equal(fillBlanks(prompt, { recipient: ' Ana ', topic: ' ' }), 'To Ana about [topic]. Thank Ana.');
+  assert.equal(fillBlanks(prompt, { recipient: '$& $1' }), 'To $& $1 about [topic]. Thank $& $1.');
+});
+
+test('everyday requests now have a template of their own', () => {
+  for (const [query, id] of [
+    ['summarise a document', 'summarise'],
+    ['translate', 'translate'],
+    ['job description', 'job-description'],
+    ['complaint', 'complaint'],
+    ['formula', 'formula'],
+    ['monthly report', 'report'],
+    ['plan my week', 'priorities'],
+    ['brainstorm', 'ideas'],
+  ])
+    assert.equal(findStarts(query)[0]?.id, id, query);
+});
+
+test('every quick template opens with a unique id and complete guidance', () => {
+  assert.equal(new Set(starts.map((start) => start.id)).size, starts.length);
+  for (const start of starts) {
+    const source = allActivities.find((a) => a.track === 'business' && a.day === start.day)!;
+    const { title, work } = taskActivity(source, start.id);
+    assert.equal(title, start.title);
+    for (const list of [work.inputs, work.steps, work.checks]) assert.ok(list.length, start.id);
+    assert.ok(work.prompt && work.template && work.appUrl.startsWith('https://'), start.id);
+  }
+});

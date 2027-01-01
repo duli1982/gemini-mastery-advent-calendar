@@ -1,3 +1,289 @@
-.month-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}.month-grid button {text-align:left;padding:18px;border:1px solid #53617a;border-radius:8px;color:#f7f5f0;background:#1a254d;display:flex;flex-direction:column;gap:8px}.month-grid button span {font-weight:700;font-size:16px}.month-grid button small {font-size:12px;line-height:1.55;color:#c5cfdf}.month-grid button[aria-pressed=true] {background:#e6ff00;color:#0f1941;border-color:#e6ff00}.month-grid button[aria-pressed=true] small {color:#0f1941}.month-detail {background:#f7f5f0;border-radius:10px;padding:30px;color:#0f1941}.month-detail h2 {font-size:28px;margin:12px 0}.month-detail>p {line-height:1.7}.academy-grid,.automation-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}.academy-card {padding:23px;border:1px solid #b7c2d0;border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;gap:13px;background:#fff;color:#0f1941;min-width:0}.academy-card h3 {font-size:23px;margin:0;line-height:1.25}.academy-card p {margin:0;font-size:14px;line-height:1.65}.academy-card .button {margin-top:auto;font-size:13px}.campaign-notice {background:#e8eff2;border-left:4px solid #2175d9;padding:22px;border-radius:5px;margin:25px 0}.campaign-notice h3 {margin:0;font-size:22px}.campaign-notice p {line-height:1.7;font-size:14px}.archive-links {margin-top:35px}.archive-links p {font-size:14px;line-height:1.7;color:#c5cfdf}.archive-links .button {margin:10px 15px 0 0}.automation-notice {padding:22px;border:1px solid #7d8ba2;border-left:4px solid #e6ff00;border-radius:8px;margin:25px 0;background:#1a254d;color:#f7f5f0}.automation-notice p {font-size:14px;line-height:1.7;color:#c5cfdf;margin-bottom:0}.automation-filters {display:grid;grid-template-columns:2fr 1fr;gap:20px;max-width:850px;margin:30px 0}.automation-card {background:#f7f5f0;color:#0f1941;min-width:0;padding:27px;border:1px solid #d1d7df;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}.automation-card h2 {font-size:25px;line-height:1.25;margin:0}.automation-card p {margin:0;font-size:14px;line-height:1.65}.automation-card>.eyebrow {color:#53617a;font-size:10px}.automation-card .button {margin-top:auto}.automation-page li,.community-page li,.pilot-page li {font-size:14px;line-height:1.8;margin-bottom:10px}.phase3-back {color:#c5cfdf}.recipe-test {border-top:1px solid #c6d0df;padding:20px 0}.recipe-test h3 {font-size:21px}.contribution-fields {display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px}.contribution-fields label {min-width:0}.contribution-fields textarea {background:#fff;color:#0f1941;border:1px solid #7d8ba2;border-radius:5px;width:100%;padding:12px;resize:vertical;font:inherit;line-height:1.6}.community-page .copy-control {width:100%}.learning-saves>h2 {color:#f7f5f0;font-size:26px;margin-top:30px}.learning-saves .workspace-section h3 {font-size:22px;margin-top:0}.learning-saves .workspace-section>.button {margin-top:20px}.draft-label {font-size:11px;background:#e8eff2;color:#0f1941;border-radius:4px;padding:5px;white-space:nowrap}.continuous-learning {padding:30px 0;border-top:1px solid #354264;margin-bottom:30px}.continuous-learning .eyebrow {color:#a8cbd3}.continuous-learning h2 {font-size:30px;color:#f7f5f0}.continuous-learning p {color:#c5cfdf;line-height:1.7;font-size:14px}.month-detail>.eyebrow {color:#53617a}.phase2-page .workflow-step .small {color:#53617a}
-@media(max-width:900px){.month-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.month-grid {grid-template-columns:1fr 1fr;gap:8px}.month-grid button {padding:13px}.month-grid button span {font-size:14px}.month-grid button small {font-size:11px}.academy-grid,.automation-grid,.automation-filters,.contribution-fields {grid-template-columns:1fr}.month-detail {padding:20px}.month-detail h2 {font-size:25px}.academy-card,.automation-card {padding:20px}.automation-card h2,.academy-card h3 {font-size:22px}.community-page .workflow-step {padding:18px}.continuous-learning {padding:25px 0}.campaign-notice {padding:17px}}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 32px 0;
+}
+.month-grid button {
+  text-align: left;
+  padding: 18px;
+  border: 1px solid #53617a;
+  border-radius: 8px;
+  color: #f7f5f0;
+  background: #1a254d;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.month-grid button span {
+  font-weight: 700;
+  font-size: 16px;
+}
+.month-grid button small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #c5cfdf;
+}
+.month-grid button[aria-pressed='true'] {
+  background: #e6ff00;
+  color: #0f1941;
+  border-color: #e6ff00;
+}
+.month-grid button[aria-pressed='true'] small {
+  color: #0f1941;
+}
+.month-detail {
+  background: #f7f5f0;
+  border-radius: 10px;
+  padding: 30px;
+  color: #0f1941;
+}
+.month-detail h2 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+.month-detail > p {
+  line-height: 1.7;
+}
+.academy-grid,
+.automation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+.academy-card {
+  padding: 23px;
+  border: 1px solid #b7c2d0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  background: #fff;
+  color: #0f1941;
+  min-width: 0;
+}
+.academy-card h3 {
+  font-size: 23px;
+  margin: 0;
+  line-height: 1.25;
+}
+.academy-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.academy-card .button {
+  margin-top: auto;
+  font-size: 13px;
+}
+.campaign-notice {
+  background: #e8eff2;
+  border-left: 4px solid #2175d9;
+  padding: 22px;
+  border-radius: 5px;
+  margin: 25px 0;
+}
+.campaign-notice h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.campaign-notice p {
+  line-height: 1.7;
+  font-size: 14px;
+}
+.archive-links {
+  margin-top: 35px;
+}
+.archive-links p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c5cfdf;
+}
+.archive-links .button {
+  margin: 10px 15px 0 0;
+}
+.automation-notice {
+  padding: 22px;
+  border: 1px solid #7d8ba2;
+  border-left: 4px solid #e6ff00;
+  border-radius: 8px;
+  margin: 25px 0;
+  background: #1a254d;
+  color: #f7f5f0;
+}
+.automation-notice p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c5cfdf;
+  margin-bottom: 0;
+}
+.automation-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  max-width: 850px;
+  margin: 30px 0;
+}
+.automation-card {
+  background: #f7f5f0;
+  color: #0f1941;
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid #d1d7df;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.automation-card h2 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin: 0;
+}
+.automation-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.automation-card > .eyebrow {
+  color: #53617a;
+  font-size: 12px;
+}
+.automation-card .button {
+  margin-top: auto;
+}
+.automation-page li,
+.community-page li,
+.pilot-page li {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+.phase3-back {
+  color: #c5cfdf;
+}
+.recipe-test {
+  border-top: 1px solid #c6d0df;
+  padding: 20px 0;
+}
+.recipe-test h3 {
+  font-size: 21px;
+}
+.contribution-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+.contribution-fields label {
+  min-width: 0;
+}
+.contribution-fields textarea {
+  background: #fff;
+  color: #0f1941;
+  border: 1px solid #7d8ba2;
+  border-radius: 5px;
+  width: 100%;
+  padding: 12px;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.6;
+}
+.community-page .copy-control {
+  width: 100%;
+}
+.learning-saves > h2 {
+  color: #f7f5f0;
+  font-size: 26px;
+  margin-top: 30px;
+}
+.learning-saves .workspace-section h3 {
+  font-size: 22px;
+  margin-top: 0;
+}
+.learning-saves .workspace-section > .button {
+  margin-top: 20px;
+}
+.draft-label {
+  font-size: 12px;
+  background: #e8eff2;
+  color: #0f1941;
+  border-radius: 4px;
+  padding: 5px;
+  white-space: nowrap;
+}
+.continuous-learning {
+  padding: 30px 0;
+  border-top: 1px solid #354264;
+  margin-bottom: 30px;
+}
+.continuous-learning .eyebrow {
+  color: #a8cbd3;
+}
+.continuous-learning h2 {
+  font-size: 30px;
+  color: #f7f5f0;
+}
+.continuous-learning p {
+  color: #c5cfdf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.month-detail > .eyebrow {
+  color: #53617a;
+}
+.phase2-page .workflow-step .small {
+  color: #53617a;
+}
+@media (max-width: 900px) {
+  .month-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .month-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .month-grid button {
+    padding: 13px;
+  }
+  .month-grid button span {
+    font-size: 14px;
+  }
+  .month-grid button small {
+    font-size: 12px;
+  }
+  .academy-grid,
+  .automation-grid,
+  .automation-filters,
+  .contribution-fields {
+    grid-template-columns: 1fr;
+  }
+  .month-detail {
+    padding: 20px;
+  }
+  .month-detail h2 {
+    font-size: 25px;
+  }
+  .academy-card,
+  .automation-card {
+    padding: 20px;
+  }
+  .automation-card h2,
+  .academy-card h3 {
+    font-size: 22px;
+  }
+  .community-page .workflow-step {
+    padding: 18px;
+  }
+  .continuous-learning {
+    padding: 25px 0;
+  }
+  .campaign-notice {
+    padding: 17px;
+  }
+}
