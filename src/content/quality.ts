@@ -4,7 +4,7 @@ export const qualityChecks = [
     title: 'Factual accuracy',
     question: 'Can each factual claim be traced to a permitted source?',
     prompt:
-      'Compare [draft] with [source material]. List material claims, supporting passages and contradictions. Mark unsupported claims explicitly. Return suggested corrections separately. Do not invent citations.',
+      'Compare [draft] with [source material]. List material claims, supporting passages and contradictions in one table. Mark unsupported claims explicitly. Return suggested corrections separately. Do not invent citations. Label anything you check against knowledge outside the source, such as the weekday of a date.',
   },
   {
     id: 'numbers',

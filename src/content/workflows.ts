@@ -46,7 +46,7 @@ function make(s: Seed): Workflow {
     quickMinutes: Math.max(5, Math.round(s.minutes / 3)),
     fallback:
       'If Gemini is unavailable, complete the same extraction and drafting manually in Docs. Reproduce calculations in Sheets using formulas. Copy only reviewed outputs between apps and keep the same checkpoints.',
-    quickPrompt: `Using [permitted source information], help me create ${s.deliverable} Return a compact draft using [the output template], missing inputs and a review checklist. Separate confirmed facts, calculations, assumptions and proposed actions. Do not invent owners, deadlines, policy or causal explanations. I will check sources and calculations before using the result.`,
+    quickPrompt: `Using [permitted source information], help me create ${s.deliverable}. Keep each part short and follow [the output template]. Then add two lists of up to five points: missing inputs and checks before use. Separate confirmed facts, calculations, assumptions and proposed actions. Do not invent owners, deadlines, policy or causal explanations. I will check sources and calculations before using the result.`,
     steps: s.steps.map(([tool, title, prompt, output, check]) => ({
       tool,
       title,
@@ -269,7 +269,7 @@ export const workflows: Workflow[] = [
       [
         'Sheets',
         'Apply the rules',
-        'Using [validated copy], [exception rules] and [fixed review date], create an exception queue. Cite fields and rules for each flag. Separate missing information from a confirmed exception. Do not infer wrongdoing.',
+        'Using [validated copy], [exception rules] and [fixed review date], create an exception queue as one table with one row per invoice record. Do not split a record across tables. Use these columns: Row ID | Status (Confirmed exception, Missing information, Review item or No flag) | Flags, separated by commas | Fields and rules cited | Question for the reviewer. Do not infer wrongdoing.',
         'A rule-based exception queue',
         'Reproduce every flag, including paid invoices and date boundaries.',
       ],

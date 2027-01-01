@@ -102,7 +102,7 @@ export const businessWork: Record<number, WorkGuide> = {
       'Run the prompt with the request as the source.',
       'Resolve the essential questions with the requester and keep the brief.',
     ],
-    'Using the request I provide or identify, create a one-page brief with objective, deliverable, audience, deadline, dependencies and open questions. Cite the words supporting each confirmed requirement. Keep proposals separate. Do not invent a format or approval. End with the three questions that most affect the work.',
+    'Using the request I provide or identify, create a one-page brief with objective, deliverable, audience, deadline, dependencies and open questions. Limit open questions to the three that most affect the work, and list them once. Cite the words supporting each confirmed requirement. Keep proposals separate. Do not invent a format or approval.',
     'A one-page brief and a short clarification message.',
     'Objective:\nDeliverable:\nAudience:\nConfirmed deadline:\nDependencies:\nDecision owner:\nQuestions:\nNext action:',
     [

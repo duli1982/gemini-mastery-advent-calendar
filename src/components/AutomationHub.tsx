@@ -1,6 +1,12 @@
 import { Mail, Clock3, CalendarCheck, FileText } from 'lucide-react';
 import { useState } from 'react';
-import { automationRecipes, automationSafety, studioSources, recipeText } from '../content/automation';
+import {
+  automationRecipes,
+  automationSafety,
+  studioSources,
+  recipeText,
+  setupOnlyNote,
+} from '../content/automation';
 import { allActivities } from '../content';
 import type { Route } from '../lib/core';
 import { useLearning } from '../lib/useLearning';
@@ -191,6 +197,7 @@ export default function AutomationHub({ route, navigate }: { route: Route; navig
           ))}
         </ol>
         <h3>Draft instructions</h3>
+        {r.setupOnly && <p>{setupOnlyNote}</p>}
         <pre>{r.prompt}</pre>
         <CopyText text={r.prompt} label="Copy recipe instructions" />
         <p className="small">

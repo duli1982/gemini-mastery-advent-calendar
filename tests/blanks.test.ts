@@ -4,6 +4,7 @@ import { fillBlanks, findBlanks, materialBlanks, sortBlanks } from '../src/lib/b
 import { departmentVariants } from '../src/content/work';
 import { qualityChecks } from '../src/content/quality';
 import { workflows } from '../src/content/workflows';
+import { advent2027 } from '../src/content/advent2027';
 import { allActivities } from '../src/content';
 import { starts, taskActivity } from '../src/content/starts';
 import { findStarts } from '../src/lib/search';
@@ -58,6 +59,7 @@ test('every listed document is still used by a prompt', () => {
     ...allActivities.map((a) => a.work.prompt),
     ...Object.values(departmentVariants).map((v) => v.prompt),
     ...qualityChecks.map((q) => q.prompt),
+    ...advent2027.map((a) => a.workPrompt),
   ];
   const used = new Set(prompts.flatMap(findBlanks));
   assert.deepEqual(

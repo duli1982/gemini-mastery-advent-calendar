@@ -10,7 +10,7 @@ export const journeys = [
         'write',
         'Write a new email',
         4,
-        'Draft a new email for [recipient] about [topic]. State the purpose first, then the confirmed facts and the requested next action. Use only my supplied notes.',
+        'Draft a new email for [recipient] about [topic]. State the purpose first, then the confirmed facts and the requested next action. Keep it under 150 words.',
       ],
       ['reply', 'Reply to an email', 4],
       [
@@ -35,7 +35,7 @@ export const journeys = [
         'complaint',
         'Answer a complaint',
         4,
-        'Draft a calm reply to the supplied complaint from [recipient]. Acknowledge the concern, state only confirmed facts, answer each point and give the next step. Flag anything that needs approval, such as refunds, blame or legal wording.',
+        'Draft a calm, concise reply to the supplied complaint from [recipient], under 160 words. Acknowledge the concern, state only confirmed facts, answer each point briefly and give the next step. Below the email, list anything that needs approval, such as refunds, blame or legal wording.',
       ],
     ],
   },
@@ -51,7 +51,7 @@ export const journeys = [
         'formula',
         'Get help with a spreadsheet formula',
         8,
-        'Write a Google Sheets formula that will [what the formula should do]. My data is in [sheet and columns] and starts in row [first data row]. Explain each part in plain words, say how it treats blanks and errors, and give a small test I can check by hand.',
+        'Write a Google Sheets formula that will [what the formula should do]. My data is in [sheet and columns] and starts in row [first data row]. Explain each part in plain words, say how it treats blanks and errors, and give a small test I can check by hand. Say if I need semicolons instead of commas because my spreadsheet uses decimal commas.',
       ],
       [
         'report',
@@ -122,7 +122,7 @@ export const journeys = [
         'ideas',
         'Brainstorm ideas',
         15,
-        'Suggest ten different ideas for [goal], given these limits: [limits]. Group similar ideas, include at least two low-cost ones, and give the main benefit, main risk and first small test for each.',
+        'Suggest ten different ideas for [goal], given these limits: [limits]. Include at least two low-cost ones and keep similar ideas together. Return one table with these columns: Idea | Low cost? | Benefit | Risk | First small test. Keep each cell to one short line. Below the table, list up to five facts I need before choosing.',
       ],
     ],
   },
@@ -266,7 +266,7 @@ const ownGuides: Record<string, Partial<Activity['work']>> = {
     app: 'Google Docs · Ask Gemini',
     appUrl: 'https://docs.google.com/document/',
     inputs: ['The goal', 'Limits such as budget, time or rules'],
-    template: 'Idea\tBenefit\tRisk\tFirst small test',
+    template: 'Idea\tLow cost?\tBenefit\tRisk\tFirst small test',
     checks: [
       'Ideas respect the limits you gave.',
       'Benefits are treated as guesses until tested.',
@@ -280,12 +280,18 @@ const ownSteps = [
   'Check the result against the original before using it.',
 ];
 
+/** Templates that need Gemini's own suggestions. All others must stay within the supplied facts. */
+const openTemplates = ['formula', 'ideas'];
+
 export function taskActivity(activity: Activity, id: string): Activity {
   const option = starts.find((item) => item.id === id)!;
   const work = activity.work;
   const email = option.query === 'email' && option.prompt;
   const prompt = option.prompt
-    ? option.prompt + ' Use only supplied information. Flag missing facts and avoid inventing commitments.'
+    ? option.prompt +
+      (openTemplates.includes(id)
+        ? ' Do not invent facts about my company, data or commitments.'
+        : ' Use only supplied information. Flag missing facts and avoid inventing commitments.')
     : work.prompt;
   const inputs = email ? ['Your notes, draft or thread', 'Audience and intended outcome'] : work.inputs;
   const steps = email
