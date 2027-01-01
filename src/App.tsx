@@ -510,6 +510,7 @@ export default function App() {
           <nav aria-label="Main navigation">
             {[
               ['Home', null],
+              ['Templates', 'toolkit'],
               ['Workflows', 'workflows'],
               ['Learn', 'learn'],
               ['My Workspace', 'saved'],
@@ -520,8 +521,7 @@ export default function App() {
                 aria-current={
                   v === route.view ||
                   (v === 'learn' && (track || route.view === 'advent')) ||
-                  (v === 'workflows' &&
-                    ['automation', 'quality', 'discover', 'toolkit'].includes(route.view || '')) ||
+                  (v === 'workflows' && ['automation', 'quality'].includes(route.view || '')) ||
                   (!v && !route.view && !track)
                     ? 'page'
                     : undefined

@@ -85,7 +85,7 @@ export const journeys = [
       ],
       [
         'translate',
-        'Translate a text',
+        'Translate a text or email',
         1,
         'Translate the supplied text into [language] for [audience]. Keep names, figures, dates and meaning unchanged, and use a [formal or informal] tone. List any terms with more than one possible translation.',
       ],

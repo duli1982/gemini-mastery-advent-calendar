@@ -16,11 +16,12 @@ A complete 2026 edition of the original Gemini Mastery advent calendar: one Reac
 
 ## Everyday use
 
-- **Search** covers quick templates, workflows, lessons, discoveries and recipes. When nothing matches every word, it corrects one-letter typing mistakes and shows the closest matches. Everyday words and their site equivalents are listed in `src/lib/search.ts`; add new ones there.
+- **Search** covers quick templates, workflows, lessons, discoveries and recipes. When nothing matches every word, it corrects one-letter typing mistakes and shows the closest matches. Sections without results are hidden. Everyday words and their site equivalents are listed in `src/lib/search.ts`; add new ones there.
 - **My prompts** appear on Home: favourites first, or the three latest when none is marked. In My Workspace, people can write, edit, favourite, remove and restore prompts.
-- **Workflows** have Customise this prompt on the quick path and on every step. The output template, fictional example, final review and help are folded at the end of the page.
-- **Fill in the blanks** appears wherever a prompt has `[blanks]`. Typed details stay in memory: they are never saved, sent or put in a backup. Saved prompts keep their brackets.
-- **Quick templates** (`src/content/starts.ts`) are single prompts for one task, grouped on one page. Add one to a group in `journeys`; when its task differs from the linked lesson, add its guidance to `ownGuides`.
+- **One prompt box** (`src/components/PromptBox.tsx`) is used in templates, lessons, workflow steps and calendar work prompts. Filling blanks, customising and saving happen in one place, and the single copy button copies exactly the text shown.
+- **Workflows** fold the output template, fictional example, final review and help at the end of the page.
+- **Blanks:** a `[blank]` gets a box when it is a short detail. Blanks that stand for a document or table are listed in `materialBlanks` (`src/lib/blanks.ts`) and shown as items to attach in Google. Typed details stay in memory: they are never saved, sent or put in a backup.
+- **Quick templates** (`src/content/starts.ts`) are single prompts for one task, grouped on one page that opens from Templates in the menu. Add one to a group in `journeys`; when its task differs from the linked lesson, add its guidance to `ownGuides`.
 - A damaged saved prompt no longer hides the others or blocks a backup. It is kept until the person removes it.
 - Used at work is stored separately for each quick template.
 - Home links to the 2027 calendar from 1 November 2027. Direct links and search still reach it earlier.

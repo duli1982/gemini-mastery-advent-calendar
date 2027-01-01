@@ -1,9 +1,21 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { homeTemplates, readTemplates } from '../lib/templates';
+import { homeTemplates, readTemplates, type SavedTemplate } from '../lib/templates';
 import type { Route } from '../lib/core';
 import CopyText from './CopyText';
-import FillBlanks from './FillBlanks';
+import FillBlanks, { type BlankValues } from './FillBlanks';
+import { fillBlanks } from '../lib/blanks';
+
+function HomePrompt({ item }: { item: SavedTemplate }) {
+  const [values, setValues] = useState<BlankValues>({});
+  return (
+    <article>
+      <h3>{item.name}</h3>
+      <CopyText text={fillBlanks(item.prompt, values)} label="Copy prompt" name={item.name} />
+      <FillBlanks folded prompt={item.prompt} values={values} onChange={setValues} />
+    </article>
+  );
+}
 
 /** Saved prompts on Home. Favourites come first; without any, the latest three are shown. */
 export default function HomePrompts({ navigate }: { navigate: (route: Route) => void }) {
@@ -25,11 +37,7 @@ export default function HomePrompts({ navigate }: { navigate: (route: Route) => 
       </div>
       <div className="home-prompt-list">
         {items.map((item) => (
-          <article key={item.id}>
-            <h3>{item.name}</h3>
-            <CopyText text={item.prompt} label="Copy prompt" name={item.name} />
-            <FillBlanks prompt={item.prompt} name={item.name} />
-          </article>
+          <HomePrompt key={item.id} item={item} />
         ))}
       </div>
     </section>

@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Copy, Download, ExternalLink } from 'lucide-react';
 import type { Activity } from '../types';
 import { departmentVariants } from '../content/work';
-import PromptBuilder from './PromptBuilder';
-import FillBlanks from './FillBlanks';
+import PromptBox from './PromptBox';
 import { downloadJobAid } from '../lib/download';
 
 export default function WorkPanel({
@@ -33,35 +32,40 @@ export default function WorkPanel({
           </p>
         </div>
       )}
-      <div className="work-actions">
-        <button className="button primary" onClick={() => copy(prompt)}>
-          <Copy size={16} />
-          Copy work prompt
-        </button>
-        <a className="button secondary" href={w.appUrl} target="_blank" rel="noreferrer">
-          Open {w.app.split(' · ')[0]}
-          <ExternalLink size={15} />
-        </a>
-        <button
-          className="button secondary"
-          onClick={() => {
-            try {
-              downloadJobAid(a, variantId);
-              notify('Work job aid download started.');
-            } catch {
-              notify('Job aid download could not start. Use the copy buttons instead.');
-            }
-          }}
-        >
-          <Download size={16} />
-          Download job aid
-        </button>
-      </div>
+      <PromptBox
+        key={a.id + variantId}
+        activity={a}
+        base={prompt}
+        copyLabel="Copy work prompt"
+        copy={copy}
+        notify={notify}
+        actions={
+          <>
+            <a className="button secondary" href={w.appUrl} target="_blank" rel="noreferrer">
+              Open {w.app.split(' · ')[0]}
+              <ExternalLink size={15} />
+            </a>
+            <button
+              className="button secondary"
+              onClick={() => {
+                try {
+                  downloadJobAid(a, variantId);
+                  notify('Work job aid download started.');
+                } catch {
+                  notify('Job aid download could not start. Use the copy buttons instead.');
+                }
+              }}
+            >
+              <Download size={16} />
+              Download job aid
+            </button>
+          </>
+        }
+      />
       <p className="work-privacy">
         Use your company account and permitted sources inside your approved Google tools. You can fill short
         blanks here. Add business records only in your approved Google application.
       </p>
-      <FillBlanks key={prompt} prompt={prompt} />
       <dl className="work-facts">
         <div>
           <dt>Use this when</dt>
@@ -105,18 +109,6 @@ export default function WorkPanel({
             </li>
           ))}
         </ol>
-      </section>
-      <PromptBuilder
-        key={a.id + variantId}
-        activity={a}
-        base={prompt}
-        checks={variant?.checks || w.checks}
-        copy={copy}
-        notify={notify}
-      />
-      <section className="prompt-section">
-        <h3>Your work prompt</h3>
-        <pre>{prompt}</pre>
       </section>
       <section className="lesson-section">
         <h3>Output template</h3>

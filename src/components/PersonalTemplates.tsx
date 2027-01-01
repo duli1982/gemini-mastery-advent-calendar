@@ -12,7 +12,8 @@ import {
   type SavedTemplate,
 } from '../lib/templates';
 import type { Route } from '../lib/core';
-import FillBlanks from './FillBlanks';
+import FillBlanks, { type BlankValues } from './FillBlanks';
+import { fillBlanks } from '../lib/blanks';
 
 interface Editor {
   id: string;
@@ -42,6 +43,7 @@ export default function PersonalTemplates({
   const [damaged, setDamaged] = useState(0);
   const [warning, setWarning] = useState('');
   const [manual, setManual] = useState('');
+  const [typed, setTyped] = useState<Record<string, BlankValues>>({});
   const [editor, setEditor] = useState<Editor | null>(null);
   const [removed, setRemoved] = useState<SavedTemplate | null>(null);
 
@@ -99,11 +101,12 @@ export default function PersonalTemplates({
   };
 
   const copy = async (item: SavedTemplate) => {
+    const prompt = fillBlanks(item.prompt, typed[item.id] || {});
     try {
-      await navigator.clipboard.writeText(item.prompt);
+      await navigator.clipboard.writeText(prompt);
       notify('Saved prompt copied.');
     } catch {
-      setManual(item.prompt);
+      setManual(prompt);
       notify('Clipboard is unavailable. Copy from the field below.');
     }
   };
@@ -207,7 +210,12 @@ export default function PersonalTemplates({
                     <summary>View saved prompt</summary>
                     <pre tabIndex={0}>{item.prompt}</pre>
                   </details>
-                  <FillBlanks key={item.prompt} prompt={item.prompt} name={item.name} />
+                  <FillBlanks
+                    folded
+                    prompt={item.prompt}
+                    values={typed[item.id] || {}}
+                    onChange={(values) => setTyped({ ...typed, [item.id]: values })}
+                  />
                   <div className="work-actions">
                     <button className="button primary" onClick={() => copy(item)}>
                       Copy saved prompt

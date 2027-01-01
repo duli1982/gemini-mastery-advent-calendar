@@ -18,7 +18,7 @@ import {
 import { useAdvent } from '../lib/useAdvent';
 import type { Route } from '../lib/core';
 import { saveBlob } from '../lib/download';
-import PromptBuilder from './PromptBuilder';
+import PromptBox from './PromptBox';
 import CopyText from './CopyText';
 let visitSnoozed = false;
 const localDay = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -31,7 +31,6 @@ export default function AdventCalendar({ route, navigate }: { route: Route; navi
     [only, setOnly] = useListState('only', 'all');
   const [mode, setMode] = useState<'practice' | 'work'>('practice');
   const [message, setMessage] = useState(''),
-    [manual, setManual] = useState(''),
     [exporting, setExporting] = useState(false),
     [dismissed, setDismissed] = useState(''),
     [snoozed, setSnoozed] = useState(visitSnoozed);
@@ -67,7 +66,6 @@ export default function AdventCalendar({ route, navigate }: { route: Route; navi
   useEffect(() => {
     setMode('practice');
     setMessage('');
-    setManual('');
   }, [a?.id]);
   useEffect(() => {
     const old = previousCount.current;
@@ -239,15 +237,10 @@ export default function AdventCalendar({ route, navigate }: { route: Route; navi
                   ))}
                 </ol>
                 <h2>{mode === 'practice' ? 'Your practice prompt' : 'Your workplace prompt'}</h2>
-                <pre>{mode === 'practice' ? a.prompt : a.workPrompt}</pre>
-                <CopyText
-                  text={mode === 'practice' ? adventPracticePrompt(a) : a.workPrompt}
-                  label={
-                    mode === 'practice' ? 'Copy prompt and fictional inputs' : 'Copy 2027 workplace prompt'
-                  }
-                />
                 {mode === 'practice' ? (
                   <>
+                    <pre>{a.prompt}</pre>
+                    <CopyText text={adventPracticePrompt(a)} label="Copy prompt and fictional inputs" />
                     <h2>Fictional practice inputs</h2>
                     <p>This is training material, not company policy or a record of actual work.</p>
                     <pre>{a.sample}</pre>
@@ -258,28 +251,12 @@ export default function AdventCalendar({ route, navigate }: { route: Route; navi
                   </>
                 ) : (
                   <>
-                    <PromptBuilder
+                    <PromptBox
                       key={a.id}
                       activity={a}
                       base={a.workPrompt}
-                      checks={a.checks}
-                      notify={setMessage}
-                      copy={async (text) => {
-                        try {
-                          await navigator.clipboard.writeText(text);
-                          setMessage('Customised 2027 prompt copied.');
-                        } catch {
-                          setManual(text);
-                          setMessage('Clipboard is unavailable. Copy from the field below.');
-                        }
-                      }}
+                      copyLabel="Copy 2027 workplace prompt"
                     />
-                    {manual && (
-                      <label className="copy-control">
-                        Copy customised 2027 prompt manually
-                        <textarea readOnly rows={8} value={manual} onFocus={(e) => e.target.select()} />
-                      </label>
-                    )}
                     <h2>Reusable output template</h2>
                     <pre>{a.template}</pre>
                     <CopyText text={a.template} label="Copy 2027 output template" />

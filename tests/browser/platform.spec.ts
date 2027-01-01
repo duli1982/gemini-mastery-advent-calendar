@@ -33,7 +33,7 @@ test('custom prompt can be copied, saved, restored and backed up with legacy pro
       configurable: true,
     }),
   );
-  await page.getByRole('button', { name: 'Copy customised prompt', exact: true }).click();
+  await page.getByRole('button', { name: 'Copy work prompt', exact: true }).click();
   await expect(page.getByLabel('Select this text and copy it manually')).toContainText('Finance colleagues');
   await page.getByRole('button', { name: 'Save my template', exact: true }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();

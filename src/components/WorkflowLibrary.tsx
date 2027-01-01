@@ -17,8 +17,8 @@ import { useWorkspace } from '../lib/useWorkspace';
 import { saveBlob } from '../lib/download';
 import CopyText from './CopyText';
 import QualityPanel from './QualityPanel';
-import WorkflowCustomise from './WorkflowCustomise';
-import FillBlanks from './FillBlanks';
+import PromptBox from './PromptBox';
+import { workflowTemplateId } from '../lib/templates';
 export function WorkflowDetail({
   workflow: w,
   navigate,
@@ -151,20 +151,17 @@ export function WorkflowDetail({
             Use this when the inputs are already clear. Review against the checkpoints below before using the
             draft.
           </p>
-          <pre>{w.quickPrompt}</pre>
-          <CopyText text={w.quickPrompt} label="Copy quick prompt" />
-          <FillBlanks key={w.id} prompt={w.quickPrompt} />
+          <PromptBox
+            key={w.id}
+            activity={{ id: workflowTemplateId(w.id), title: w.title }}
+            base={w.quickPrompt}
+            copyLabel="Copy quick prompt"
+          />
           <ul>
             {w.steps.map((s) => (
               <li key={s.title}>{s.check}</li>
             ))}
           </ul>
-          <WorkflowCustomise
-            workflowId={w.id}
-            title={w.title}
-            base={w.quickPrompt}
-            checks={w.steps.map((s) => s.check)}
-          />
         </section>
       ) : (
         w.steps.map((s, i) => (
@@ -199,26 +196,22 @@ export function WorkflowDetail({
                   ? 'The original inputs listed above.'
                   : w.steps[i - 1].output + ' from the previous step, reviewed before continuing.'}
               </p>
-              <pre>{s.prompt}</pre>
-              <div className="detail-actions">
-                <CopyText text={s.prompt} label={`Copy step ${i + 1} prompt`} />
-                <a className="button secondary" href={appLinks[s.tool]} target="_blank" rel="noreferrer">
-                  Open {s.tool} ↗
-                </a>
-              </div>
-              <FillBlanks prompt={s.prompt} />
+              <PromptBox
+                activity={{ id: workflowTemplateId(w.id), title: `${w.title}: ${s.title}` }}
+                base={s.prompt}
+                copyLabel={`Copy step ${i + 1} prompt`}
+                actions={
+                  <a className="button secondary" href={appLinks[s.tool]} target="_blank" rel="noreferrer">
+                    Open {s.tool} ↗
+                  </a>
+                }
+              />
               <p>
                 <strong>Keep</strong> {s.output}.
               </p>
               <p className="review-check">
                 <strong>Check before continuing</strong> {s.check}
               </p>
-              <WorkflowCustomise
-                workflowId={w.id}
-                title={`${w.title}: ${s.title}`}
-                base={s.prompt}
-                checks={[s.check]}
-              />
             </div>
           </section>
         ))

@@ -115,8 +115,18 @@ export default function Discovery({
     () => (plainSearch && !journey ? findStarts(filters.search) : []),
     [plainSearch, journey, filters.search],
   );
-  const more = discoveries.length + recipes.length + complete.length + quick.length;
+  const more = discoveries.length + recipes.length + complete.length + quick.length + suggestions.length;
   const nothingFound = !list.length && !more;
+  // An empty lesson section is only noise in search. My Workspace keeps it, because its menu links there.
+  const showLessons = list.length > 0 || mode === 'saved';
+  const filtered = !!(
+    trackId ||
+    filters.task ||
+    filters.level ||
+    filters.tool ||
+    filters.department ||
+    filters.maxMinutes
+  );
   const closest = useMemo(
     () => (plainSearch && nothingFound ? closestMatches(filters.search) : null),
     [plainSearch, nothingFound, filters.search],
@@ -423,23 +433,29 @@ export default function Discovery({
             </section>
           ) : (
             <>
-              <h2 id="archive-saves" tabIndex={-1}>
-                2026 activities and templates
-              </h2>
+              {showLessons && (
+                <h2 id="archive-saves" tabIndex={-1}>
+                  2026 activities and templates
+                </h2>
+              )}
               <div className="results-heading">
-                <span role="status">
-                  {list.length} {list.length === 1 ? 'activity' : 'activities'} found
+                <span role="status" className={showLessons ? undefined : 'sr-only'}>
+                  {showLessons
+                    ? `${list.length} ${list.length === 1 ? 'activity' : 'activities'} found`
+                    : `${more} ${more === 1 ? 'result' : 'results'} found`}
                 </span>
-                <button
-                  className="text-button"
-                  onClick={() => {
-                    setFilters(newFilters());
-                    setTrackId('');
-                    setExpanded(false);
-                  }}
-                >
-                  Clear filters
-                </button>
+                {(showLessons || filtered) && (
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setFilters(newFilters());
+                      setTrackId('');
+                      setExpanded(false);
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                )}
               </div>
               {list.length ? (
                 <div className="catalogue-grid">
@@ -482,9 +498,7 @@ export default function Discovery({
                     );
                   })}
                 </div>
-              ) : more ? (
-                <p>No matching 2026 activities. See the other results above.</p>
-              ) : (
+              ) : more && !showLessons ? null : (
                 <div className="empty-state">
                   <h2>{mode === 'saved' ? 'No saved 2026 activities match.' : 'No matching activities.'}</h2>
                   <p>
